@@ -273,7 +273,17 @@ def _store_output_td(
     HEAD_SIZE_PADDED: tl.constexpr,
     FLATTEN: tl.constexpr = False,
 ):
-    """Store an output tile, flattening split single-head programs to 2D."""
+    """Store an output tile via a tensor descriptor.
+
+    The 2D and 3D epilogues differ only in `base_ptr` and the
+    `(stride_token, stride_head)` pair: 2D writes directly to the
+    flat output buffer, 3D writes to a single per-segment slice of
+    `segm_output_ptr`.  Descriptor shape / block_shape / reshape
+    are the same in both modes when FLATTEN is disabled.
+
+    With FLATTEN, split single-head programs combine the head and
+    feature dimensions into a two-dimensional descriptor.
+    """
     acc = acc.to(base_ptr.dtype.element_ty)
     if FLATTEN:
         output_desc = tl.make_tensor_descriptor(
