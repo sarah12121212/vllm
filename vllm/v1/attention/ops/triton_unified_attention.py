@@ -190,8 +190,8 @@ def _load_q_td(
     query_stride_1: tl.int64,
     cur_batch_in_all_start_index,
     q_block_local_idx,
-    kv_head_idx,
-    num_queries_per_kv: tl.constexpr,
+    head_group_idx,
+    heads_per_program: tl.constexpr,
     BLOCK_Q: tl.constexpr,
     BLOCK_M: tl.constexpr,
     HEAD_SIZE: tl.constexpr,
@@ -201,26 +201,26 @@ def _load_q_td(
 
     Caller guarantees (via the wrapper's `use_td_qo` gate):
       * `HEAD_SIZE == HEAD_SIZE_PADDED` (head_size is a power of 2),
-      * `num_queries_per_kv` is a power of 2,
-      * the `num_queries_per_kv` heads of the current KV group are
+      * `heads_per_program` is a power of 2,
+      * the `heads_per_program` heads of the current KV group are
         contiguous in memory (`query_stride_1 == HEAD_SIZE`, which is
         the default vLLM query layout).
 
     Under those preconditions the inner two axes are flattened into one
-    row of size `num_queries_per_kv * HEAD_SIZE` with stride 1, which
+    row of size `heads_per_program * HEAD_SIZE` with stride 1, which
     avoids the non-power-of-2 `block_shape` error from the Triton
     tensor-descriptor validator.  Returns (BLOCK_M, HEAD_SIZE_PADDED).
     """
     q_base = (
         query_ptr
         + (cur_batch_in_all_start_index + q_block_local_idx * BLOCK_Q) * query_stride_0
-        + (kv_head_idx * num_queries_per_kv) * query_stride_1
+        + (head_group_idx * heads_per_program) * query_stride_1
     )
     q_desc = tl.make_tensor_descriptor(
         base=q_base,
-        shape=(q_block_local_len, num_queries_per_kv * HEAD_SIZE),
+        shape=(q_block_local_len, heads_per_program * HEAD_SIZE),
         strides=(query_stride_0, 1),
-        block_shape=(BLOCK_Q, num_queries_per_kv * HEAD_SIZE_PADDED),
+        block_shape=(BLOCK_Q, heads_per_program * HEAD_SIZE_PADDED),
     )
     return q_desc.load([0, 0]).reshape(BLOCK_M, HEAD_SIZE_PADDED)
 
@@ -267,10 +267,11 @@ def _store_output_td(
     q_block_local_len,
     stride_token: tl.int64,
     stride_head: tl.int64,
-    num_queries_per_kv: tl.constexpr,
+    heads_per_program: tl.constexpr,
     BLOCK_Q: tl.constexpr,
     HEAD_SIZE: tl.constexpr,
     HEAD_SIZE_PADDED: tl.constexpr,
+    FLATTEN: tl.constexpr = False,
 ):
     """Store an output tile via a tensor descriptor.
 
@@ -278,19 +279,33 @@ def _store_output_td(
     `(stride_token, stride_head)` pair: 2D writes directly to the
     flat output buffer, 3D writes to a single per-segment slice of
     `segm_output_ptr`.  Descriptor shape / block_shape / reshape
-    are the same in both modes, so share one helper.
+    are the same in both modes when FLATTEN is disabled.
+
+    With FLATTEN, split single-head programs combine the head and
+    feature dimensions into a two-dimensional descriptor.
     """
     acc = acc.to(base_ptr.dtype.element_ty)
-    output_desc = tl.make_tensor_descriptor(
-        base=base_ptr,
-        shape=(q_block_local_len, num_queries_per_kv, HEAD_SIZE),
-        strides=(stride_token, stride_head, 1),
-        block_shape=(BLOCK_Q, num_queries_per_kv, HEAD_SIZE_PADDED),
-    )
-    output_desc.store(
-        [0, 0, 0],
-        acc.reshape(BLOCK_Q, num_queries_per_kv, HEAD_SIZE_PADDED),
-    )
+    if FLATTEN:
+        output_desc = tl.make_tensor_descriptor(
+            base=base_ptr,
+            shape=(q_block_local_len, heads_per_program * HEAD_SIZE),
+            strides=(stride_token, 1),
+            block_shape=(BLOCK_Q, heads_per_program * HEAD_SIZE_PADDED),
+        )
+        output_desc.store(
+            [0, 0], acc.reshape(BLOCK_Q, heads_per_program * HEAD_SIZE_PADDED)
+        )
+    else:
+        output_desc = tl.make_tensor_descriptor(
+            base=base_ptr,
+            shape=(q_block_local_len, heads_per_program, HEAD_SIZE),
+            strides=(stride_token, stride_head, 1),
+            block_shape=(BLOCK_Q, heads_per_program, HEAD_SIZE_PADDED),
+        )
+        output_desc.store(
+            [0, 0, 0],
+            acc.reshape(BLOCK_Q, heads_per_program, HEAD_SIZE_PADDED),
+        )
 
 
 @triton.jit
@@ -417,7 +432,13 @@ def kernel_unified_attention(
     K_ALIGN: tl.constexpr = 1,
     V_ALIGN: tl.constexpr = 1,
     MASK_PARTIAL_HEAD_GROUP: tl.constexpr = False,
+    HEADS_PER_PROGRAM: tl.constexpr = 0,
 ):
+    heads_per_program: tl.constexpr = (
+        HEADS_PER_PROGRAM if HEADS_PER_PROGRAM else num_queries_per_kv
+    )
+    tl.static_assert(num_queries_per_kv % heads_per_program == 0)
+
     # Strides as visible multiples of the alignment found by kv_tile_alignment,
     # and V addressed from K, let the K/V tile loads compile to vector loads.
     if K_ALIGN > 1:
@@ -443,7 +464,8 @@ def kernel_unified_attention(
         )
 
     q_block_global_idx = tl.program_id(0)
-    kv_head_idx = tl.program_id(1)
+    head_group_idx = tl.program_id(1)
+    kv_head_idx = head_group_idx // (num_queries_per_kv // heads_per_program)
     segm_idx = tl.program_id(2) if IS_3D else 0
 
     (
@@ -478,10 +500,10 @@ def kernel_unified_attention(
     offs_m = tl.arange(0, BLOCK_M)
     offs_d = tl.arange(0, HEAD_SIZE_PADDED)
     offs_t = tl.arange(0, TILE_SIZE)
-    query_pos = q_block_local_idx * BLOCK_Q + offs_m // num_queries_per_kv
+    query_pos = q_block_local_idx * BLOCK_Q + offs_m // heads_per_program
 
     query_offset_0 = cur_batch_in_all_start_index + query_pos
-    query_offset_1 = kv_head_idx * num_queries_per_kv + offs_m % num_queries_per_kv
+    query_offset_1 = head_group_idx * heads_per_program + offs_m % heads_per_program
     query_offset = (
         query_offset_0[:, None] * query_stride_0
         + query_offset_1[:, None] * query_stride_1
@@ -491,7 +513,7 @@ def kernel_unified_attention(
     dim_mask = tl.where(offs_d < HEAD_SIZE, 1, 0).to(tl.int1)
     query_mask_0 = tl.where(query_pos < cur_batch_query_len, 1, 0).to(tl.int1)
     if MASK_PARTIAL_HEAD_GROUP:
-        query_mask_0 &= offs_m < BLOCK_Q * num_queries_per_kv
+        query_mask_0 &= offs_m < BLOCK_Q * heads_per_program
     query_mask_1 = tl.where(query_offset_1 < num_query_heads, 1, 0).to(tl.int1)
 
     # Q : (BLOCK_M, HEAD_SIZE_PADDED)
@@ -503,8 +525,8 @@ def kernel_unified_attention(
             query_stride_1,
             cur_batch_in_all_start_index,
             q_block_local_idx,
-            kv_head_idx,
-            num_queries_per_kv,
+            head_group_idx,
+            heads_per_program,
             BLOCK_Q,
             BLOCK_M,
             HEAD_SIZE,
@@ -551,7 +573,7 @@ def kernel_unified_attention(
         TILE_SIZE,
         BLOCK_M,
         BLOCK_Q,
-        num_queries_per_kv,
+        heads_per_program,
         SLIDING_WINDOW,
         USE_MM_PREFIX,
         IS_3D,
@@ -758,7 +780,7 @@ def kernel_unified_attention(
                     tl.int64
                 )
                 * (num_query_heads * NUM_SEGMENTS_PER_SEQ * HEAD_SIZE_PADDED)
-                + (kv_head_idx * num_queries_per_kv)
+                + (head_group_idx * heads_per_program)
                 * (NUM_SEGMENTS_PER_SEQ * HEAD_SIZE_PADDED)
                 + segm_idx * HEAD_SIZE_PADDED
             )
@@ -768,7 +790,7 @@ def kernel_unified_attention(
                 q_block_local_len,
                 num_query_heads * NUM_SEGMENTS_PER_SEQ * HEAD_SIZE_PADDED,
                 NUM_SEGMENTS_PER_SEQ * HEAD_SIZE_PADDED,
-                num_queries_per_kv,
+                heads_per_program,
                 BLOCK_Q,
                 HEAD_SIZE,
                 HEAD_SIZE_PADDED,
@@ -814,7 +836,7 @@ def kernel_unified_attention(
                 output_ptr
                 + (cur_batch_in_all_start_index + q_block_local_idx * BLOCK_Q)
                 * output_stride_0
-                + (kv_head_idx * num_queries_per_kv) * output_stride_1
+                + (head_group_idx * heads_per_program) * output_stride_1
             )
             _store_output_td(
                 output_base,
@@ -822,10 +844,11 @@ def kernel_unified_attention(
                 q_block_local_len,
                 output_stride_0,
                 output_stride_1,
-                num_queries_per_kv,
+                heads_per_program,
                 BLOCK_Q,
                 HEAD_SIZE,
                 HEAD_SIZE_PADDED,
+                FLATTEN=HEADS_PER_PROGRAM != 0 and heads_per_program == 1,
             )
         else:
             output_offset = (
@@ -1504,12 +1527,23 @@ def unified_attention(
     )
     config = config_module.resolve_config(key, q.device, eligible=profile_eligible)
     if config is not None:
+        heads_per_program = config.get_heads_per_program(num_queries_per_kv)
         BLOCK_M = config.block_m
-        BLOCK_Q = BLOCK_M // num_queries_per_kv
+        BLOCK_Q = BLOCK_M // heads_per_program
+        use_td_qo = (
+            use_td
+            and _is_pow2_hs
+            and (heads_per_program & (heads_per_program - 1)) == 0
+        )
         tile_size = config.tile_size
         launch_kwargs = config.launch_kwargs(q.device.type)
-        launch_kwargs["MASK_PARTIAL_HEAD_GROUP"] = BLOCK_M % num_queries_per_kv != 0
-        grid = (q.shape[0] // BLOCK_Q + num_seqs, num_kv_heads)
+        if heads_per_program != num_queries_per_kv:
+            launch_kwargs["HEADS_PER_PROGRAM"] = heads_per_program
+        launch_kwargs["MASK_PARTIAL_HEAD_GROUP"] = BLOCK_M % heads_per_program != 0
+        grid = (
+            q.shape[0] // BLOCK_Q + num_seqs,
+            num_query_heads // heads_per_program,
+        )
         if use_3d:
             grid += (num_segments,)
 

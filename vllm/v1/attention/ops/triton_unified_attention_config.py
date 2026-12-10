@@ -25,6 +25,14 @@ class AttentionConfig:
     num_warps: int | None = None
     num_stages: int | None = None
     grf_mode: str | None = None
+    heads_per_program: int | str = "MAX"
+
+    def get_heads_per_program(self, num_queries_per_kv: int) -> int:
+        return (
+            num_queries_per_kv
+            if self.heads_per_program == "MAX"
+            else int(self.heads_per_program)
+        )
 
     def launch_kwargs(self, backend: str) -> dict:
         options: dict[str, int | str | None] = {
@@ -137,6 +145,7 @@ def validate_config(
     config: AttentionConfig,
     static: AttentionStaticKey,
     backend: str,
+    workload: AttentionDynamicKey,
 ) -> bool:
     """Check launch structure before benchmarking or applying a profile."""
     if static.num_queries_per_kv <= 0:
@@ -151,8 +160,23 @@ def validate_config(
         256,
     ):
         return False
-    heads = static.num_queries_per_kv
-    if config.block_m < heads:
+    if config.heads_per_program != "MAX" and (
+        type(config.heads_per_program) is not int or config.heads_per_program <= 0
+    ):
+        return False
+    heads = config.get_heads_per_program(static.num_queries_per_kv)
+    if static.num_queries_per_kv % heads or config.block_m < heads:
+        return False
+    if heads != static.num_queries_per_kv and (
+        workload.is_3d
+        or workload.q_len_bucket == 0
+        or config.block_m % heads
+        or backend not in ("xpu", "cuda")
+        or (
+            backend == "xpu"
+            and (not static.use_td or (static.head_size & (static.head_size - 1)) != 0)
+        )
+    ):
         return False
     if config.num_warps is not None and (
         type(config.num_warps) is not int
@@ -221,7 +245,9 @@ def parse_profile(
         config = (
             AttentionConfig(**entry["config"]) if entry["config"] is not None else None
         )
-        if config is not None and not validate_config(config, static_key, backend):
+        if config is not None and not validate_config(
+            config, static_key, backend, dynamic
+        ):
             raise ValueError("invalid attention config")
         anchors = tables.setdefault(dynamic.regime(), {}).setdefault(
             dynamic.num_seqs, {}
@@ -272,7 +298,7 @@ def resolve_config(
         _override["key"] = key
         config = _override["config"]
         if config is not None and (
-            not eligible or not validate_config(config, key[0], device.type)
+            not eligible or not validate_config(config, key[0], device.type, key[1])
         ):
             raise ValueError("Forced attention config is invalid for this workload")
         return config
