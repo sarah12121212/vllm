@@ -1,5 +1,9 @@
 # H200 heads-per-program experiment
 
+For the first offline-tuning PR, use the separate [full-group serving runner](SERVING.md).
+It automatically generates matching profiles and then runs the end-to-end
+upstream / heuristic / tuned comparison without heads per program.
+
 This temporary branch adds reproduction scripts to the heads-per-program change
 at `44e54eec68ae15d835d7491c778352dcd9e0a279`. It makes no changes to the
 production tuner, configuration loader, attention kernel, or repository tests.
