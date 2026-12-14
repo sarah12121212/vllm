@@ -8,6 +8,12 @@ compatible workload and otherwise uses its existing heuristics. Profile loading
 is cached. Files in `VLLM_TUNED_CONFIG_FOLDER` take precedence over packaged
 profiles for matching workloads.
 
+Packaged profiles currently cover Intel Arc B580 only: 14 JSON files with 71
+entries for BF16 and FP8, head size 128, Q/KV head ratios 4/7/8/16, KV block
+sizes 16/64, and full attention or sliding windows of 256/8192 tokens. They use
+tensor descriptors and full query-head groups. Other devices can generate their
+own profiles with the same tuner.
+
 Generate configurations from the repository root with vLLM installed:
 
 ```bash
