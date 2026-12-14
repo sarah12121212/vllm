@@ -1,0 +1,251 @@
+{
+  "id": "bfloat16-0037",
+  "case": {
+    "id": "bfloat16-0037",
+    "q_heads": 64,
+    "k_heads": 8,
+    "head_size": 128,
+    "qdtype": null,
+    "seq_lens": [
+      [
+        1,
+        7168
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        1,
+        12288
+      ],
+      [
+        1,
+        16384
+      ]
+    ],
+    "sliding_window": 8192,
+    "soft_cap": null,
+    "num_blocks": 2048,
+    "block_size": 64
+  },
+  "state": "completed",
+  "started_at": "2026-12-10T21:23:57.642604+00:00",
+  "correctness": {
+    "upstream": {
+      "passed": true,
+      "reference": "FP32 paged causal GQA",
+      "atol": 0.025,
+      "rtol": 0.01,
+      "max_abs_error": 0.0002561137080192566
+    },
+    "heuristic": {
+      "passed": true,
+      "reference": "FP32 paged causal GQA",
+      "atol": 0.025,
+      "rtol": 0.01,
+      "max_abs_error": 0.0002561137080192566
+    },
+    "tuned": {
+      "passed": true,
+      "reference": "FP32 paged causal GQA",
+      "atol": 0.025,
+      "rtol": 0.01,
+      "max_abs_error": 0.00028330087661743164
+    }
+  },
+  "coverage": {
+    "upstream": {
+      "lookups": [],
+      "producer": [
+        {
+          "grid": [
+            6,
+            8,
+            16
+          ],
+          "BLOCK_M": 16,
+          "BLOCK_Q": 2,
+          "TILE_SIZE": 16,
+          "IS_3D": true,
+          "NUM_SEGMENTS_PER_SEQ": 16,
+          "USE_TD": true,
+          "USE_TD_QO": true
+        }
+      ],
+      "reducer": [
+        {
+          "grid": [
+            4,
+            64
+          ],
+          "BLOCK_Q": 2,
+          "TILE_SIZE": 16,
+          "NUM_SEGMENTS_PER_SEQ": 16
+        }
+      ]
+    },
+    "heuristic": {
+      "lookups": [
+        {
+          "static": {
+            "block_size": 64,
+            "head_size": 128,
+            "num_queries_per_kv": 8,
+            "use_td": true,
+            "use_softcap": false,
+            "sliding_window": 8192,
+            "dtypes": [
+              "bfloat16",
+              "bfloat16",
+              "bfloat16",
+              "bfloat16"
+            ]
+          },
+          "dynamic": {
+            "is_3d": true,
+            "q_len_bucket": 0,
+            "kv_len_bucket": 4,
+            "num_seqs": 4,
+            "query_work": 256
+          },
+          "eligible": true,
+          "config": null
+        }
+      ],
+      "producer": [
+        {
+          "grid": [
+            6,
+            8,
+            16
+          ],
+          "BLOCK_M": 16,
+          "BLOCK_Q": 2,
+          "TILE_SIZE": 16,
+          "IS_3D": true,
+          "NUM_SEGMENTS_PER_SEQ": 16,
+          "USE_TD": true,
+          "USE_TD_QO": true
+        }
+      ],
+      "reducer": [
+        {
+          "grid": [
+            4,
+            64
+          ],
+          "BLOCK_Q": 2,
+          "TILE_SIZE": 16,
+          "NUM_SEGMENTS_PER_SEQ": 16
+        }
+      ]
+    },
+    "tuned": {
+      "lookups": [
+        {
+          "static": {
+            "block_size": 64,
+            "head_size": 128,
+            "num_queries_per_kv": 8,
+            "use_td": true,
+            "use_softcap": false,
+            "sliding_window": 8192,
+            "dtypes": [
+              "bfloat16",
+              "bfloat16",
+              "bfloat16",
+              "bfloat16"
+            ]
+          },
+          "dynamic": {
+            "is_3d": true,
+            "q_len_bucket": 0,
+            "kv_len_bucket": 4,
+            "num_seqs": 4,
+            "query_work": 256
+          },
+          "eligible": true,
+          "config": {
+            "block_m": 16,
+            "tile_size": 32,
+            "num_warps": 2,
+            "num_stages": 1,
+            "grf_mode": "256"
+          }
+        }
+      ],
+      "producer": [
+        {
+          "grid": [
+            6,
+            8,
+            16
+          ],
+          "BLOCK_M": 16,
+          "BLOCK_Q": 2,
+          "TILE_SIZE": 32,
+          "IS_3D": true,
+          "NUM_SEGMENTS_PER_SEQ": 16,
+          "num_warps": 2,
+          "num_stages": 1,
+          "grf_mode": "256",
+          "USE_TD": true,
+          "USE_TD_QO": true,
+          "MASK_PARTIAL_HEAD_GROUP": false
+        }
+      ],
+      "reducer": [
+        {
+          "grid": [
+            4,
+            64
+          ],
+          "BLOCK_Q": 2,
+          "TILE_SIZE": 32,
+          "NUM_SEGMENTS_PER_SEQ": 16
+        }
+      ]
+    }
+  },
+  "samples_ms": {
+    "upstream": [
+      0.33736999999999995,
+      0.33711,
+      0.3369
+    ],
+    "heuristic": [
+      0.33796899999999996,
+      0.337656,
+      0.33723899999999996
+    ],
+    "tuned": [
+      0.32559899999999997,
+      0.325052,
+      0.32479199999999997
+    ]
+  },
+  "orders": [
+    [
+      "heuristic",
+      "tuned",
+      "upstream"
+    ],
+    [
+      "tuned",
+      "upstream",
+      "heuristic"
+    ],
+    [
+      "upstream",
+      "heuristic",
+      "tuned"
+    ]
+  ],
+  "finished_at": "2026-12-10T21:24:00.138831+00:00",
+  "median_ms": {
+    "upstream": 0.33711,
+    "heuristic": 0.337656,
+    "tuned": 0.325052
+  }
+}

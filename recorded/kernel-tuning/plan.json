@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-12-10T18:43:55.276242+00:00",
+  "source": "/tmp/ua-generic-offline-20261210/pr1",
+  "attention_revision": "a9ca3a68f16d902328ff0d4faa8b034f16dd539d",
+  "source_sha256": {
+    "benchmarks/kernels/tune_unified_attention.py": "044e71b034e5958ca28d27dfc6be91f43f5d78b35b60a28f69e34250c1930f2b",
+    "vllm/v1/attention/ops/triton_unified_attention.py": "b0a0375f4cd2df0a3433423e4c237d214c1a877aadd4041ba0e0dd6206fc7222",
+    "vllm/v1/attention/ops/triton_unified_attention_config.py": "8db14b40489fca4c68a982a83b853d1bad0c8812e7d5932cd5ee0a62d5f0a1f5",
+    "vllm/v1/attention/ops/triton_attention_helpers.py": "329a61710b3397b4a94f6d9c3336251642effb692718e02771aef3154fd1ebcb"
+  },
+  "ci_generation_revision": "b4f80ea3f8804fff6d24e6d8b50d96fa0748ef6c",
+  "ci_manifests_sha256": {
+    "/tmp/ua-e2e-b580-20261210/ci-artifacts/ua-cold-graph-part-1-profiles/manifests/bfloat16.json": "2dee1b36f0e4ce96dffa9bdeb67bb1e30952e894b92449e6a8ca67959df79aaa",
+    "/tmp/ua-e2e-b580-20261210/ci-artifacts/ua-cold-graph-part-1-profiles/manifests/float8_e4m3fn.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "/tmp/ua-e2e-b580-20261210/ci-artifacts/ua-cold-graph-part-2-profiles/manifests/bfloat16.json": "5886af9b2b9541bbf90c2a20fff5d71ea84d9a11fd94de7272931789f5023c07",
+    "/tmp/ua-e2e-b580-20261210/ci-artifacts/ua-cold-graph-part-2-profiles/manifests/float8_e4m3fn.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "/tmp/ua-e2e-b580-20261210/ci-artifacts/ua-cold-graph-part-3-profiles/manifests/bfloat16.json": "dee2407a75f22af763fcf9d8f291325d6cd6340f4a4124fb5b4b83e15d345115",
+    "/tmp/ua-e2e-b580-20261210/ci-artifacts/ua-cold-graph-part-3-profiles/manifests/float8_e4m3fn.json": "511aad912fd841ad4afa438ff368bd546b2870448d57059f42221f521936680d",
+    "/tmp/ua-e2e-b580-20261210/ci-artifacts/ua-cold-graph-part-4-profiles/manifests/bfloat16.json": "73bdd02a9b4acd88b941066477ea0a0c41b2aa4399576c5de9f81bd33cff794b",
+    "/tmp/ua-e2e-b580-20261210/ci-artifacts/ua-cold-graph-part-4-profiles/manifests/float8_e4m3fn.json": "b20d85ec548c7f72b3d102bb1d3d68f6d254a2d688f888e6cfd0a0c8ce3fa8fb"
+  },
+  "cases": 97,
+  "bf16_cases": 87,
+  "fp8_cases": 10,
+  "num_rounds": 2,
+  "warmup_ms": 10,
+  "rep_ms": 50,
+  "timing": "Existing CI adapter cold_graph_timer: 256 MiB eviction before each attention replay, outside kernel event timing",
+  "full_head_groups": true,
+  "reuse": {
+    "exact_matches": 0,
+    "shape_only_matches": [
+      {
+        "ci": "bfloat16-0002",
+        "e2e": "local-002",
+        "ci_pool": 2048,
+        "e2e_pool": 142
+      }
+    ],
+    "reason": "Existing E2E case uses interleaved KV, pool 142, warmed-model timing; CI uses separate K/V, pools 2048/32768 and cache-flushed timing."
+  },
+  "output": "/tmp/ua-ci-local-tuning-20261210/configs",
+  "weights_loaded": false
+}

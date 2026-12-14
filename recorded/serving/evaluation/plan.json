@@ -1,0 +1,124 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "base_sha": "9b2d6eb3461a28fe0309df343b612149db523a05",
+  "port_sha": "53be3212d65538cb5ce02b1792baf2d0a856a105",
+  "ci_run": 48161115787,
+  "full_head_groups": true,
+  "server_args": [
+    "serve",
+    "/tmp/ua-e2e-huggingface/Qwen3-4B",
+    "--served-model-name",
+    "qwen3-4b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18081",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--attention-config",
+    "{\"backend\": \"TRITON_ATTN\"}",
+    "--block-size",
+    "64",
+    "--kv-cache-dtype",
+    "auto",
+    "--kv-cache-memory-bytes",
+    "1342177280",
+    "--max-model-len",
+    "6144",
+    "--max-num-seqs",
+    "4",
+    "--max-num-batched-tokens",
+    "4096",
+    "--disable-prefix-caching",
+    "--seed",
+    "1729",
+    "--compilation-config",
+    "{\"cudagraph_capture_sizes\": [1, 2, 4], \"max_cudagraph_capture_size\": 4}",
+    "--generation-config",
+    "vllm"
+  ],
+  "cases": [
+    {
+      "name": "decode_c1",
+      "input": 128,
+      "output": 256,
+      "concurrency": 1,
+      "set": "tuned_workload_family"
+    },
+    {
+      "name": "decode_c4",
+      "input": 128,
+      "output": 256,
+      "concurrency": 4,
+      "set": "tuned_workload_family"
+    },
+    {
+      "name": "prefill_c1",
+      "input": 4096,
+      "output": 64,
+      "concurrency": 1,
+      "set": "tuned_workload_family"
+    },
+    {
+      "name": "prefill_c2",
+      "input": 4096,
+      "output": 64,
+      "concurrency": 2,
+      "set": "tuned_workload_family"
+    },
+    {
+      "name": "long_context_decode",
+      "input": 4096,
+      "output": 256,
+      "concurrency": 1,
+      "set": "tuned_workload_family"
+    },
+    {
+      "name": "mixed_c4",
+      "input": null,
+      "output": null,
+      "concurrency": 4,
+      "set": "tuned_workload_family"
+    },
+    {
+      "name": "heldout_prefill_1536",
+      "input": 1536,
+      "output": 96,
+      "concurrency": 1,
+      "set": "heldout_request_shape"
+    },
+    {
+      "name": "heldout_prefill_3584",
+      "input": 3584,
+      "output": 96,
+      "concurrency": 1,
+      "set": "heldout_request_shape"
+    },
+    {
+      "name": "heldout_decode_c3",
+      "input": 192,
+      "output": 192,
+      "concurrency": 3,
+      "set": "heldout_request_shape"
+    }
+  ],
+  "repeats": 3,
+  "prompts_per_case": 8,
+  "variant_order": "rotated between rounds; each variant restarts its server each round",
+  "diagnostic_hook_during_performance": false,
+  "python": "3.14.6 (main, Jul 18 2026, 17:01:31) [Clang 22.1.3 ]",
+  "packages": {
+    "torch": "2.15.0+xpu",
+    "triton": "3.9.0+xpu",
+    "triton-xpu": "3.9.0",
+    "transformers": "5.26.0",
+    "vllm": "0.1.dev2+ge9dd7569b.xpu",
+    "vllm-xpu-kernels": "0.1.18"
+  },
+  "profiles": "locally generated with model resident and native tuner",
+  "profile_directory": "/tmp/ua-local-profiles-e2e-20261210/configs",
+  "ci_profiles_modified": false
+}

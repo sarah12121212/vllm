@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-12-10T21:17:09.531822+00:00",
+  "source_checkout": "/tmp/ua-generic-offline-20261210/pr1",
+  "attention_pr1_revision": "f363c5dec3ee3d18f10adcff376dd1be4648a25d",
+  "upstream_attention_revision": "9b2d6eb3461a28fe0309df343b612149db523a05",
+  "profile_tuning_revision": "a9ca3a68f16d902328ff0d4faa8b034f16dd539d",
+  "snapshot_sha256": {
+    "triton_unified_attention.py": "61463469c12e07ddb9bb7a2abb41f2f71f1d6a463b0e9f1b60cdfb92e9e36390",
+    "triton_unified_attention_config.py": "8db14b40489fca4c68a982a83b853d1bad0c8812e7d5932cd5ee0a62d5f0a1f5",
+    "triton_attention_helpers.py": "329a61710b3397b4a94f6d9c3336251642effb692718e02771aef3154fd1ebcb",
+    "upstream_attention.py": "804f6414999a40053af64ed1a04113db97e1452b8c0b600d4c0067b83d4bbf8f"
+  },
+  "profile_sha256": {
+    "H=128,G=16,B=16,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=0.json": "a122f99bb5404887d7e2cc75cedb7ec1a2e37a4d73222b1df6014e7a73704fff",
+    "H=128,G=16,B=16,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=256.json": "22404d4565217c620c30abe4e1cd0c9c476be73c5465c1559c50b4db8d282972",
+    "H=128,G=16,B=64,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=0.json": "a4a139f0d0da57d6558a383d15734215909a7564374cf118381cf05b1675a751",
+    "H=128,G=16,B=64,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=256.json": "e5a6a72a0b06de0e6d32b81bbb57c2d444b5165a04c02609b8cdaaf765f5000b",
+    "H=128,G=4,B=16,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=0.json": "3b63ec2ac6c3bef9485b1fdae554aa10b75889c3a9f48932dbec8e4d37446107",
+    "H=128,G=4,B=64,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=0.json": "8156603d4c42aa310dce2fa7ea713280895045ca80ca925f3e8f8419ce6eea0a",
+    "H=128,G=7,B=16,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=0.json": "fdf054455cad0328948777bf9021db0a57063c7036604c10d5365a0cd075ebb4",
+    "H=128,G=7,B=64,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=0.json": "58dfb90e7c596be63ad691d026110fd642005e5da9aeea6f10bbe40bc89fc3d7",
+    "H=128,G=8,B=16,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=0.json": "1d9101de15ed5f7b30a84dc8c59ec1bc78a64d7c6b2c9cc33de477e932124540",
+    "H=128,G=8,B=16,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=8192.json": "130afcf62cfd850cee38245eeb7121a6320df82b5d4d9742bb0202db9c7eedb5",
+    "H=128,G=8,B=64,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=0.json": "edefc27c482decfd40d30abdbbc5c3afdea55c4043dbed0d39facfc147a3b951",
+    "H=128,G=8,B=64,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=401736f1,td=1,sc=0,w=8192.json": "991044e7d901f42be9b0b3c116e17b109cad2a370e538fb83e6247e7fcfa9954",
+    "H=128,G=8,B=64,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=8d514037,td=1,sc=0,w=0.json": "51b8ac38a15843bcc64eb58432390130854948ad1c6a0942b4ff5fc536cb8cd7",
+    "H=128,G=8,B=64,dev=Intel(R)_Arc(TM)_B580_Graphics,dt=8d514037,td=1,sc=0,w=8192.json": "775f3ecd8d812731fdb69e96bbecb012738dd210b5ac7d183c4a637302eaa5cc"
+  },
+  "workloads": 97,
+  "bf16": 87,
+  "fp8": 10,
+  "variants": [
+    "upstream",
+    "heuristic",
+    "tuned"
+  ],
+  "num_rounds": 3,
+  "warmup_ms": 10,
+  "rep_ms": 50,
+  "input_seed": 20,
+  "timing": "CI adapter cold_graph_timer: 256 MiB eviction before every graph replay; GPU event timing excludes eviction; median replay latency per measurement; median of 3 rounds per workload/variant. This is the same timer as local tuning, not the remote CI PyTorch-profiler implementation.",
+  "order": "Rotate variants across three rounds, offset by workload index; all variants precompiled and warmed in each worker. Fresh process per workload.",
+  "inputs": "Unchanged CI allocate_ci, including contiguous Q/K/V, fixed pools, FP8 descales, threshold 32 and 16 segments.",
+  "correctness": "Compare every variant with a bounded-memory FP32 causal/sliding-window reference before timing. CI BF16/FP8 tolerances.",
+  "selection": "Use ordinary runtime JSON loading for tuned variant, empty profile directories for heuristics. Capture selection and launches only in untimed checks; restore original functions before timing.",
+  "full_head_groups": true,
+  "heads_per_program": false,
+  "scope": "Local kernel comparison on one B580; same 97 in-sample workloads used for profile generation. No serving or remote CI is launched.",
+  "correctness_kv_quant_mode": "NONE, matching CI allocation; descale pointers are inert in this mode.",
+  "orchestration_sha256": "ae1d2ea50afdced028db125050bbca8b49187ef141bfeebd4c9633e09425d2a2"
+}

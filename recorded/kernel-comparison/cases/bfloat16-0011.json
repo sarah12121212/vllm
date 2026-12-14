@@ -1,0 +1,218 @@
+{
+  "id": "bfloat16-0011",
+  "case": {
+    "id": "bfloat16-0011",
+    "q_heads": 32,
+    "k_heads": 8,
+    "head_size": 128,
+    "qdtype": null,
+    "seq_lens": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "sliding_window": null,
+    "soft_cap": null,
+    "num_blocks": 32768,
+    "block_size": 64
+  },
+  "state": "completed",
+  "started_at": "2026-12-10T21:20:44.624218+00:00",
+  "correctness": {
+    "upstream": {
+      "passed": true,
+      "reference": "FP32 paged causal GQA",
+      "atol": 0.025,
+      "rtol": 0.01,
+      "max_abs_error": 0.009500265121459961
+    },
+    "heuristic": {
+      "passed": true,
+      "reference": "FP32 paged causal GQA",
+      "atol": 0.025,
+      "rtol": 0.01,
+      "max_abs_error": 0.009500265121459961
+    },
+    "tuned": {
+      "passed": true,
+      "reference": "FP32 paged causal GQA",
+      "atol": 0.025,
+      "rtol": 0.01,
+      "max_abs_error": 0.009500265121459961
+    }
+  },
+  "coverage": {
+    "upstream": {
+      "lookups": [],
+      "producer": [
+        {
+          "grid": [
+            2052,
+            8
+          ],
+          "BLOCK_M": 16,
+          "BLOCK_Q": 4,
+          "TILE_SIZE": 32,
+          "IS_3D": false,
+          "NUM_SEGMENTS_PER_SEQ": 1,
+          "USE_TD": true,
+          "USE_TD_QO": true
+        }
+      ],
+      "reducer": []
+    },
+    "heuristic": {
+      "lookups": [
+        {
+          "static": {
+            "block_size": 64,
+            "head_size": 128,
+            "num_queries_per_kv": 4,
+            "use_td": true,
+            "use_softcap": false,
+            "sliding_window": 0,
+            "dtypes": [
+              "bfloat16",
+              "bfloat16",
+              "bfloat16",
+              "bfloat16"
+            ]
+          },
+          "dynamic": {
+            "is_3d": false,
+            "q_len_bucket": 3,
+            "kv_len_bucket": 2,
+            "num_seqs": 4,
+            "query_work": 262144
+          },
+          "eligible": true,
+          "config": null
+        }
+      ],
+      "producer": [
+        {
+          "grid": [
+            2052,
+            8
+          ],
+          "BLOCK_M": 16,
+          "BLOCK_Q": 4,
+          "TILE_SIZE": 32,
+          "IS_3D": false,
+          "NUM_SEGMENTS_PER_SEQ": 1,
+          "USE_TD": true,
+          "USE_TD_QO": true
+        }
+      ],
+      "reducer": []
+    },
+    "tuned": {
+      "lookups": [
+        {
+          "static": {
+            "block_size": 64,
+            "head_size": 128,
+            "num_queries_per_kv": 4,
+            "use_td": true,
+            "use_softcap": false,
+            "sliding_window": 0,
+            "dtypes": [
+              "bfloat16",
+              "bfloat16",
+              "bfloat16",
+              "bfloat16"
+            ]
+          },
+          "dynamic": {
+            "is_3d": false,
+            "q_len_bucket": 3,
+            "kv_len_bucket": 2,
+            "num_seqs": 4,
+            "query_work": 262144
+          },
+          "eligible": true,
+          "config": {
+            "block_m": 128,
+            "tile_size": 16,
+            "num_warps": 16,
+            "num_stages": 2,
+            "grf_mode": "default"
+          }
+        }
+      ],
+      "producer": [
+        {
+          "grid": [
+            260,
+            8
+          ],
+          "BLOCK_M": 128,
+          "BLOCK_Q": 32,
+          "TILE_SIZE": 16,
+          "IS_3D": false,
+          "NUM_SEGMENTS_PER_SEQ": 1,
+          "num_warps": 16,
+          "num_stages": 2,
+          "grf_mode": "default",
+          "USE_TD": true,
+          "USE_TD_QO": true,
+          "MASK_PARTIAL_HEAD_GROUP": false
+        }
+      ],
+      "reducer": []
+    }
+  },
+  "samples_ms": {
+    "upstream": [
+      7.698175999999999,
+      7.660883999999999,
+      7.695364
+    ],
+    "heuristic": [
+      7.702134,
+      7.685104,
+      7.6868739999999995
+    ],
+    "tuned": [
+      4.232474,
+      4.232499,
+      4.231119
+    ]
+  },
+  "orders": [
+    [
+      "tuned",
+      "upstream",
+      "heuristic"
+    ],
+    [
+      "upstream",
+      "heuristic",
+      "tuned"
+    ],
+    [
+      "heuristic",
+      "tuned",
+      "upstream"
+    ]
+  ],
+  "finished_at": "2026-12-10T21:20:47.659666+00:00",
+  "median_ms": {
+    "upstream": 7.695364,
+    "heuristic": 7.6868739999999995,
+    "tuned": 4.232474
+  }
+}
