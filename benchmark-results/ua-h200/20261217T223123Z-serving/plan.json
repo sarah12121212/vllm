@@ -1,0 +1,73 @@
+{
+  "device": "cuda:0",
+  "port": 18082,
+  "num_prompts": 64,
+  "rounds": 3,
+  "tune_rounds": 3,
+  "warmup_ms": 10,
+  "rep_ms": 50,
+  "seed": 0,
+  "source_revision": "f363c5dec3ee3d18f10adcff376dd1be4648a25d",
+  "baseline_revision": "9b2d6eb3461a28fe0309df343b612149db523a05",
+  "model": "Qwen/Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "engine": {
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 1,
+    "attention_config": {
+      "backend": "TRITON_ATTN"
+    },
+    "block_size": 16,
+    "kv_cache_dtype": "auto",
+    "kv_cache_memory_bytes": 8589934592,
+    "max_model_len": 6144,
+    "max_num_seqs": 4,
+    "max_num_batched_tokens": 4096,
+    "enable_prefix_caching": false,
+    "enable_chunked_prefill": true,
+    "compilation_config": {
+      "cudagraph_capture_sizes": [
+        1,
+        2,
+        4
+      ],
+      "max_cudagraph_capture_size": 4
+    },
+    "generation_config": "vllm"
+  },
+  "workloads": [
+    {
+      "name": "prefill",
+      "input": 4096,
+      "output": 64,
+      "concurrency": 1
+    },
+    {
+      "name": "decode",
+      "input": 128,
+      "output": 256,
+      "concurrency": 4
+    },
+    {
+      "name": "mixed",
+      "input": null,
+      "output": null,
+      "concurrency": 4
+    }
+  ],
+  "model_cache": "/model-cache",
+  "full_head_groups": true,
+  "stages": [
+    "probe",
+    "tune",
+    "coverage",
+    "benchmark",
+    "summarize"
+  ],
+  "package_revision": "f73cfa4629de8061c11cefa4e93da034aa8d6187",
+  "runner_sha256": {
+    "serve.py": "227cbc951ff6c366060d76ff12cd4a9b04d0ca0c2bd31f7d8f2b9744597d3355",
+    "serving_tune.py": "ed60ea59c53bb4acfbe0de6c5b3ab5fb4e90a04f49d59199718dcd3cfb3f40c4",
+    "serving_hook/sitecustomize.py": "a20e974a84a9c2668fd81fc485c7e8a7d40c6763c8bc60b90a6fe4b41ed42070"
+  }
+}

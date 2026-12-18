@@ -1,0 +1,46 @@
+diff --git a/benchmarks/kernels/ua_h200_repro/serving_hook/sitecustomize.py b/benchmarks/kernels/ua_h200_repro/serving_hook/sitecustomize.py
+index dfa9d63b30..49087296c6 100644
+--- a/benchmarks/kernels/ua_h200_repro/serving_hook/sitecustomize.py
++++ b/benchmarks/kernels/ua_h200_repro/serving_hook/sitecustomize.py
+@@ -47,6 +47,7 @@ if os.environ.get("UA_H200_TRACE"):
+             softmax_scale=kwargs["softmax_scale"],
+             seq_threshold_3d=kwargs["seq_threshold_3D"],
+             num_segments=kwargs["num_par_softmax_segments"],
++            scratch_rows=kwargs["softmax_segm_max"].shape[0],
+         )
+         if current["active"] and not capturing:
+             current["query_lens"] = kwargs["cu_seqlens_q"].diff().cpu().tolist()
+diff --git a/benchmarks/kernels/ua_h200_repro/serving_tune.py b/benchmarks/kernels/ua_h200_repro/serving_tune.py
+index 3afbc643c7..1ad833ff55 100644
+--- a/benchmarks/kernels/ua_h200_repro/serving_tune.py
++++ b/benchmarks/kernels/ua_h200_repro/serving_tune.py
+@@ -67,6 +67,15 @@ class ServingTuningWorker:
+         inputs = native.allocate_case(
+             shape, torch.device("cuda:0"), read(OUTPUT / "execution.json")["seed"]
+         )
++        scratch_shape = (case["scratch_rows"], qheads, case["num_segments"])
++        scratch_options = {"device": inputs["q"].device, "dtype": torch.float32}
++        inputs.update(
++            softmax_segm_output=torch.empty(
++                (*scratch_shape, native.triton.next_power_of_2(dim)), **scratch_options
++            ),
++            softmax_segm_max=torch.empty(scratch_shape, **scratch_options),
++            softmax_segm_expsum=torch.empty(scratch_shape, **scratch_options),
++        )
+         for name in ("q", "k", "v", "out"):
+             actual = {
+                 "shape": list(inputs[name].shape),
+@@ -101,7 +110,12 @@ class ServingTuningWorker:
+         native = self.native()
+         inputs = self.inputs(case)
+         key = native.attention_key(inputs)
+-        assert asdict(key[0]) == case["static"] and asdict(key[1]) == case["dynamic"]
++        static = {**case["static"], "dtypes": tuple(case["static"]["dtypes"])}
++        if asdict(key[0]) != static or asdict(key[1]) != case["dynamic"]:
++            raise ValueError(
++                f"{case['id']}: reconstructed attention key {key} does not match "
++                f"captured static={static}, dynamic={case['dynamic']}"
++            )
+         path = OUTPUT / "tuning" / f"{case['id']}.json"
+         if path.exists() and read(path).get("complete"):
+             if read(path)["case"] != case:
