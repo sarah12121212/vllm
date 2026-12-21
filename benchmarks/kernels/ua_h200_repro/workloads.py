@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 UPSTREAM = "9b2d6eb3461a28fe0309df343b612149db523a05"
+FULL_GROUP_BASE = "f363c5dec3ee3d18f10adcff376dd1be4648a25d"
 HEADS_BASE = "44e54eec68ae15d835d7491c778352dcd9e0a279"
 ROOT = Path(__file__).resolve().parent
 

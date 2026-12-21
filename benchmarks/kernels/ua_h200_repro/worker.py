@@ -21,9 +21,12 @@ import torch
 from timing import benchmark_callable
 from workloads import jobs, tuner_arguments
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+SOURCE = Path(
+    os.environ.get("UA_H200_SOURCE", Path(__file__).resolve().parents[3])
+).resolve()
+sys.path.insert(0, str(SOURCE))
+sys.path.insert(0, str(SOURCE / "benchmarks/kernels"))
 import tune_unified_attention as tuner  # noqa: E402
-
 from vllm.v1.attention.ops import triton_unified_attention_config as runtime  # noqa: E402
 
 
@@ -87,6 +90,24 @@ def check_output(actual, expected, case):
     return {"passed": True, "atol": atol, "rtol": rtol, "max_abs_error": maximum}
 
 
+def candidate_configs(args, key, device):
+    configs = tuner.candidate_configs(
+        key[0], key[1].is_3d if args.full_group_only else key[1]
+    )
+    workload = () if args.full_group_only else (key[1],)
+    for config in configs:
+        if (
+            not args.full_group_only
+            and args.mode == "full-group"
+            and config["heads_per_program"] != "MAX"
+        ):
+            continue
+        if runtime.validate_config(
+            runtime.AttentionConfig(**config), key[0], device.type, *workload
+        ):
+            yield config
+
+
 def tune(args, job, device):
     native = tuner.parse_args(tuner_arguments(job, job["workload"], args))
     cases = tuner.model_workloads(native)
@@ -106,11 +127,6 @@ def tune(args, job, device):
                 raise ValueError(f"Completed profile changed: {folder / name}")
         return
     tuner.benchmark_callable = benchmark_callable
-    generate = tuner.candidate_configs
-    if args.mode == "full-group":
-        tuner.candidate_configs = lambda static, workload: [
-            c for c in generate(static, workload) if c["heads_per_program"] == "MAX"
-        ]
     grouped = defaultdict(list)
     for index, case in enumerate(cases):
         path = folder / "cases" / f"{case['id']}.json"
@@ -133,10 +149,7 @@ def tune(args, job, device):
                     "status": "pending",
                     "samples_ms": [],
                 }
-                for c in tuner.candidate_configs(*key)
-                if runtime.validate_config(
-                    runtime.AttentionConfig(**c), key[0], device.type, key[1]
-                )
+                for c in candidate_configs(args, key, device)
             ]
             row = {
                 "id": case["id"],
@@ -200,7 +213,7 @@ def context(mode):
 
 
 def select_folder(args, mode):
-    folder = "full-group" if mode == "full_group" else "heads"
+    folder = "full-group" if args.full_group_only or mode == "full_group" else "heads"
     os.environ["VLLM_TUNED_CONFIG_FOLDER"] = str(args.output / "profiles" / folder)
     runtime.clear_profile_cache()
 
@@ -313,7 +326,8 @@ def compare(args, job, device):
             write(path, result)
             print(
                 f"MEASURED {job['id']} {split} {index + 1}/{len(cases)} "
-                f"heads={configs['tuned']['heads_per_program']} {row['median_us']}",
+                f"heads={configs['tuned'].get('heads_per_program', 'MAX')} "
+                f"{row['median_us']}",
                 flush=True,
             )
             del inputs
@@ -345,9 +359,13 @@ def smoke(args, device):
         )
         inputs = tuner.allocate_case(case, device, args.seed)
         key = tuner.attention_key(inputs)
-        h = "MAX" if key[1].is_3d else 1
+        heads = (
+            {}
+            if args.full_group_only
+            else {"heads_per_program": "MAX" if key[1].is_3d else 1}
+        )
         config = runtime.AttentionConfig(
-            block_m=64, tile_size=64, num_warps=4, num_stages=2, heads_per_program=h
+            block_m=64, tile_size=64, num_warps=4, num_stages=2, **heads
         )
         with runtime.override_config(config):
             tuner.unified_attention(**inputs)
@@ -380,6 +398,7 @@ def main():
     parser.add_argument("--num-segments", type=int, default=16)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--include-full-group", action="store_true")
+    parser.add_argument("--full-group-only", action="store_true")
     args = parser.parse_args()
     args.output = args.output.resolve()
     device = torch.device(args.device)
@@ -388,7 +407,7 @@ def main():
     torch.accelerator.set_device_index(device)
     torch.set_float32_matmul_precision("highest")
     torch.backends.cuda.matmul.allow_tf32 = False
-    expected_root = Path(__file__).resolve().parents[3]
+    expected_root = SOURCE
     if (
         Path(tuner.__file__).resolve()
         != expected_root / "benchmarks/kernels/tune_unified_attention.py"

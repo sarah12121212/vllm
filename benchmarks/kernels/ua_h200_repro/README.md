@@ -1,5 +1,9 @@
 # H200 heads-per-program experiment
 
+For the first offline-tuning PR's 242-workload kernel comparison, use the
+[full-group kernel instructions](KERNELS.md). That mode uses the same pinned
+implementation and baseline as the H200 end-to-end run.
+
 For the first offline-tuning PR, use the separate [full-group serving runner](SERVING.md).
 It automatically generates matching profiles and then runs the end-to-end
 upstream / heuristic / tuned comparison without heads per program.

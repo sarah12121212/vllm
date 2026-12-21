@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-"""Prepare, tune, benchmark, and summarize the H200 heads-per-program experiment."""
+"""Tune and compare full-group or heads-per-program attention on H200."""
 
 import argparse
 import csv
@@ -16,7 +16,15 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from workloads import HEADS_BASE, ROOT, UPSTREAM, case_count, jobs, prepare
+from workloads import (
+    FULL_GROUP_BASE,
+    HEADS_BASE,
+    ROOT,
+    UPSTREAM,
+    case_count,
+    jobs,
+    prepare,
+)
 
 CHECKOUT = ROOT.parents[2]
 SOURCES = (
@@ -42,12 +50,48 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def source_checkout(args):
+    return args.output / "source-checkout" if args.full_group_only else CHECKOUT
+
+
+def pinned_checkout(path, revision):
+    if not path.exists():
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(CHECKOUT),
+                "worktree",
+                "add",
+                "--detach",
+                str(path),
+                revision,
+            ],
+            check=True,
+        )
+    actual = subprocess.check_output(
+        ["git", "-C", str(path), "rev-parse", "HEAD"], text=True
+    ).strip()
+    dirty = subprocess.check_output(
+        ["git", "-C", str(path), "status", "--porcelain"], text=True
+    )
+    if actual != revision or dirty:
+        raise ValueError(f"Unexpected revision or changes in {path}")
+
+
 def provenance(args, selected):
+    implementation = FULL_GROUP_BASE if args.full_group_only else HEADS_BASE
     return {
         "checkout_revision": git("rev-parse", "HEAD").strip(),
-        "heads_base": HEADS_BASE,
+        "implementation_revision": implementation,
+        "full_head_groups": args.full_group_only,
         "upstream_baseline": UPSTREAM,
-        "source_sha256": {name: sha(CHECKOUT / name) for name in SOURCES},
+        "source_sha256": {
+            name: hashlib.sha256(
+                git("show", f"{implementation}:{name}").encode()
+            ).hexdigest()
+            for name in SOURCES
+        },
         "runner_sha256": {
             p.name: sha(p)
             for p in sorted(ROOT.iterdir())
@@ -61,6 +105,10 @@ def provenance(args, selected):
         "num_segments": args.num_segments,
         "pointer_loads": True,
         "include_full_group": args.include_full_group,
+        "e2e_environment": str(args.e2e_results) if args.e2e_results else None,
+        "e2e_environment_sha256": sha(args.e2e_results / "environment.json")
+        if args.e2e_results
+        else None,
         "tune_cases": sum(case_count(j, j["workload"]) for j in selected),
         "evaluation_cases": sum(
             case_count(j, s) for j in selected for s in j["evaluations"]
@@ -70,11 +118,18 @@ def provenance(args, selected):
 
 
 def initialize(args, selected):
-    if git("diff", "HEAD", "--", *SOURCES):
-        raise RuntimeError("Commit or revert runtime/tuner changes before measuring")
-    if git("diff", HEADS_BASE, "HEAD", "--", *SOURCES):
-        raise RuntimeError("This reproduction branch must preserve the pinned kernel")
     args.output.mkdir(parents=True, exist_ok=True)
+    if args.full_group_only:
+        pinned_checkout(source_checkout(args), FULL_GROUP_BASE)
+    else:
+        if git("diff", "HEAD", "--", *SOURCES):
+            raise RuntimeError(
+                "Commit or revert runtime/tuner changes before measuring"
+            )
+        if git("diff", HEADS_BASE, "HEAD", "--", *SOURCES):
+            raise RuntimeError(
+                "This reproduction branch must preserve the pinned kernel"
+            )
     record = provenance(args, selected)
     path = args.output / "provenance.json"
     if path.exists() and json.loads(path.read_text()) != record:
@@ -94,7 +149,14 @@ def initialize(args, selected):
             source = source.replace(old, "from ua_h200_baseline_helpers import ")
         (folder / f"{renamed}.py").write_text(source)
     environment = {"python": sys.version, "packages": {}}
-    for name in ("torch", "triton", "vllm", "transformers", "pytest"):
+    for name in (
+        "torch",
+        "triton",
+        "vllm",
+        "transformers",
+        "huggingface_hub",
+        "pytest",
+    ):
         try:
             environment["packages"][name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
@@ -111,6 +173,30 @@ def initialize(args, selected):
             raise ValueError("Software versions changed; use a new output directory")
     else:
         write(environment_path, environment)
+    if args.e2e_results:
+        earlier = json.loads((args.e2e_results / "environment.json").read_text())
+        matches = {"python": earlier["python"] == environment["python"]}
+        matches.update(
+            {
+                name: earlier["packages"][name] == environment["packages"][name]
+                for name in (
+                    "torch",
+                    "triton",
+                    "vllm",
+                    "transformers",
+                    "huggingface_hub",
+                )
+            }
+        )
+        write(args.output / "e2e-environment-check.json", matches)
+        if not all(matches.values()):
+            raise ValueError(f"Environment differs from the E2E run: {matches}")
+        plan = json.loads((args.e2e_results / "plan.json").read_text())
+        if (plan["source_revision"], plan["baseline_revision"]) != (
+            FULL_GROUP_BASE,
+            UPSTREAM,
+        ):
+            raise ValueError("E2E and kernel runs must use the same source revisions")
 
 
 def merge_profiles(args, selected, mode):
@@ -166,8 +252,9 @@ def run_command(args, label, command, *, cwd=CHECKOUT, check=True, extra_env=Non
     print(shlex.join(map(str, command)), flush=True)
     env = os.environ.copy()
     env.update(VLLM_TRITON_USE_TD="0", PYTHONUNBUFFERED="1")
+    env["UA_H200_SOURCE"] = str(source_checkout(args))
     env["PYTHONPATH"] = os.pathsep.join(
-        [str(cwd), str(CHECKOUT), env.get("PYTHONPATH", "")]
+        [str(cwd), str(source_checkout(args)), str(CHECKOUT), env.get("PYTHONPATH", "")]
     )
     if extra_env:
         env.update(extra_env)
@@ -232,37 +319,23 @@ def worker_command(args, stage):
         command.append("--resume")
     if args.include_full_group:
         command.append("--include-full-group")
+    if args.full_group_only:
+        command.append("--full-group-only")
     return command
 
 
 def kernel_tests(args):
     baseline = args.output / "upstream-checkout"
-    if not baseline.exists():
-        subprocess.run(
-            [
-                "git",
-                "-C",
-                str(CHECKOUT),
-                "worktree",
-                "add",
-                "--detach",
-                str(baseline),
-                UPSTREAM,
-            ],
-            check=True,
-        )
-    if (
-        subprocess.check_output(
-            ["git", "-C", str(baseline), "rev-parse", "HEAD"], text=True
-        ).strip()
-        != UPSTREAM
-    ):
-        raise ValueError("Unexpected baseline checkout revision")
+    pinned_checkout(baseline, UPSTREAM)
     results = {}
     visible = os.environ.get("CUDA_VISIBLE_DEVICES")
     index = int(args.device.split(":")[-1])
     selected_gpu = visible.split(",")[index] if visible else str(index)
-    for name, checkout in (("heads", CHECKOUT), ("upstream", baseline)):
+    implementation = "implementation" if args.full_group_only else "heads"
+    for name, checkout in (
+        (implementation, source_checkout(args)),
+        ("upstream", baseline),
+    ):
         command = [
             sys.executable,
             "-m",
@@ -344,11 +417,12 @@ def summarize(args, selected):
                     "TILE": config["tile_size"],
                     "warps": config["num_warps"],
                     "stages": config["num_stages"],
-                    "heads_per_program": config["heads_per_program"],
                     "err_main": row["correctness"]["main"]["max_abs_error"],
                     "err_tuned": row["correctness"]["tuned"]["max_abs_error"],
                     "pass": all(c["passed"] for c in row["correctness"].values()),
                 }
+                if not args.full_group_only:
+                    record["heads_per_program"] = config["heads_per_program"]
                 if "full_group" in times:
                     record.update(
                         full_group_us=times["full_group"],
@@ -362,8 +436,10 @@ def summarize(args, selected):
         "workloads": len(records),
         "expected": expected,
         "incomplete": incomplete,
+        "full_head_groups": args.full_group_only,
         "smaller_head_groups": sum(
-            r["heads_per_program"] != "MAX" and r["heads_per_program"] < r["G"]
+            r.get("heads_per_program", "MAX") != "MAX"
+            and r["heads_per_program"] < r["G"]
             for r in records
         ),
         "groups": {},
@@ -372,7 +448,9 @@ def summarize(args, selected):
         else None,
     }
     lines = [
-        "# H200 heads-per-program results",
+        "# H200 full-group offline tuning results"
+        if args.full_group_only
+        else "# H200 heads-per-program results",
         "",
         (
             f"Status: {'complete' if complete else 'PARTIAL'} "
@@ -415,7 +493,12 @@ def summarize(args, selected):
             writer.writerows(records)
     lines += [
         "",
-        f"Workloads selecting fewer heads than MAX: {summary['smaller_head_groups']}.",
+        "Full query-head groups used throughout."
+        if args.full_group_only
+        else (
+            "Workloads selecting fewer heads than MAX: "
+            f"{summary['smaller_head_groups']}."
+        ),
         "",
         "All recorded rows passed FP32-reference checks; any failure stops the run.",
         "See comparisons/ for per-round timings, tolerances, keys and configurations.",
@@ -459,6 +542,16 @@ def main():
     )
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--include-full-group", action="store_true")
+    parser.add_argument(
+        "--full-group-only",
+        action="store_true",
+        help="Use the full-group implementation pinned by the H200 serving experiment",
+    )
+    parser.add_argument(
+        "--e2e-results",
+        type=Path,
+        help="Check software versions and source revisions against saved E2E metadata",
+    )
     parser.add_argument("--skip-kernel-tests", action="store_true")
     parser.add_argument(
         "--jobs", nargs="+", help="Restrict all stages to the listed job IDs"
@@ -470,6 +563,17 @@ def main():
     parser.add_argument("--num-segments", type=int, default=16)
     args = parser.parse_args()
     args.output = args.output.resolve()
+    if args.full_group_only and args.include_full_group:
+        parser.error("--full-group-only cannot be combined with --include-full-group")
+    if args.e2e_results:
+        args.e2e_results = args.e2e_results.resolve()
+        if not args.full_group_only:
+            parser.error("--e2e-results requires --full-group-only")
+        if not all(
+            (args.e2e_results / name).is_file()
+            for name in ("environment.json", "plan.json")
+        ):
+            parser.error("--e2e-results must contain environment.json and plan.json")
     if args.tune_rounds <= 0 or args.benchmark_rounds <= 0:
         parser.error("Round counts must be positive")
     if args.num_segments <= 0 or args.num_segments & (args.num_segments - 1):
@@ -502,7 +606,11 @@ def main():
                     run_command(args, "smoke", worker_command(args, stage))
             elif stage == "tune":
                 for mode in (
-                    ("heads", "full-group") if args.include_full_group else ("heads",)
+                    ("full-group",)
+                    if args.full_group_only
+                    else ("heads", "full-group")
+                    if args.include_full_group
+                    else ("heads",)
                 ):
                     for job in selected:
                         run_command(
