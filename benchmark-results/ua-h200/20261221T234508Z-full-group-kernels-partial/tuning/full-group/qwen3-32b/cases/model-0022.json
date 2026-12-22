@@ -1,0 +1,3250 @@
+{
+  "id": "model-0022",
+  "case": {
+    "id": "model-0022",
+    "batch": 64,
+    "query_lens": [
+      2048,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "kv_lens": [
+      4096,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048
+    ],
+    "q_heads": 64,
+    "kv_heads": 8,
+    "head_size": 128,
+    "dtype": "bfloat16",
+    "out_dtype": "bfloat16",
+    "block_size": 16,
+    "use_td": false,
+    "sliding_window": 0,
+    "softcap": 0.0,
+    "softmax_scale": 0.08838834764831845,
+    "q_layout": "qkv",
+    "kv_layout": "interleaved",
+    "seq_threshold_3d": 16,
+    "num_segments": 16
+  },
+  "static": {
+    "block_size": 16,
+    "head_size": 128,
+    "num_queries_per_kv": 8,
+    "use_td": false,
+    "use_softcap": false,
+    "sliding_window": 0,
+    "dtypes": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16"
+    ]
+  },
+  "workload": {
+    "is_3d": false,
+    "q_len_bucket": 3,
+    "kv_len_bucket": 2,
+    "num_seqs": 64,
+    "query_work": 135104
+  },
+  "options": [
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.781331253051758,
+        2.781065559387207,
+        2.778443145751953
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.036470413208008,
+        2.0319114685058595,
+        2.0348501841227216
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.3914998372395835,
+        2.3858441670735675,
+        2.3890645345052084
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.8527553558349608,
+        3.8536094665527343,
+        3.847625732421875
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.193939208984375,
+        3.1860591888427736,
+        3.193222427368164
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.5503662109375,
+        3.5460033416748047,
+        3.5544910430908203
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        6.50799331665039,
+        6.4637916564941404,
+        6.465251159667969
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.649935913085938,
+        5.644895935058594,
+        5.648252868652344
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        6.255263900756836,
+        6.254912185668945,
+        6.257244873046875
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        11.307475280761718,
+        11.31283187866211,
+        11.305884552001952
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        12.01015396118164,
+        12.013862609863281,
+        12.017219543457031
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        12.632444763183594,
+        12.634429168701171,
+        12.632768249511718
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.311528523763021,
+        2.314467112223307,
+        2.3087722778320314
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6681415557861328,
+        1.6694631576538086,
+        1.668868064880371
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.8346805572509766,
+        1.8326410929361978,
+        1.8317012786865234
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.7474720001220705,
+        2.7449087142944335,
+        2.751108741760254
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.0321877797444663,
+        2.0330783843994142,
+        2.0333194732666016
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.1934794108072917,
+        2.1929290771484373,
+        2.1913172403971353
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.105276870727539,
+        4.104627227783203,
+        4.104912185668946
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.4704559326171873,
+        3.473993682861328,
+        3.4688655853271486
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.848321533203125,
+        3.8402095794677735,
+        3.8414688110351562
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        6.755072021484375,
+        6.75025634765625,
+        6.753897857666016
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        6.434559631347656,
+        6.433712005615234,
+        6.434832000732422
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        6.841881561279297,
+        6.832569885253906,
+        6.832342529296875
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.2560874938964846,
+        2.260978190104167,
+        2.255449676513672
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.63590087890625,
+        1.6379024505615234,
+        1.6374151229858398
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6598272323608398,
+        1.6596935272216797,
+        1.6618032455444336
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.351251220703125,
+        2.35142822265625,
+        2.349987284342448
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.8646090189615885,
+        1.864905548095703,
+        1.8681376139322916
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.8408373514811198,
+        1.8404725392659504,
+        1.8404820760091145
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.436329650878906,
+        3.4382896423339844,
+        3.436118316650391
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.51552791595459,
+        2.5146976470947267,
+        2.516499137878418
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.577649688720703,
+        2.5773199081420897,
+        2.577619171142578
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.818276977539062,
+        4.818088150024414,
+        4.818878555297852
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.387260818481446,
+        4.387308883666992,
+        4.387284851074218
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.512846374511719,
+        4.516628646850586,
+        4.511572647094726
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.3649503072102864,
+        2.363225555419922,
+        2.3629430135091147
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.1062634785970054,
+        2.106601587931315,
+        2.103869883219401
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.514936065673828,
+        2.5125232696533204,
+        2.515015983581543
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.532219123840332,
+        2.532614326477051,
+        2.5450464248657227
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.8063658396402995,
+        1.8067370096842448,
+        1.8060490926106771
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.9143765767415364,
+        1.9115882873535157,
+        1.9129322052001954
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.0255056381225587,
+        3.0241216659545898,
+        3.0274255752563475
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.952413813273112,
+        1.9526922861735025,
+        1.9554698944091797
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.054803212483724,
+        2.0553396860758464,
+        2.0541674296061196
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.1726032257080075,
+        4.172204971313477,
+        4.172742462158203
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.815812873840332,
+        2.8165664672851562,
+        2.8205759048461916
+      ]
+    },
+    {
+      "id": "{\"block_m\":16,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 16,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.9969215393066406,
+        3.019657516479492,
+        3.0002288818359375
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.443359883626302,
+        2.437982940673828,
+        2.4424596150716145
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.9049643198649089,
+        1.9006357828776042,
+        1.8999989827473958
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.268841552734375,
+        2.2873184204101564,
+        2.269469960530599
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.4110336303710938,
+        3.396102523803711,
+        3.4050926208496093
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.7582656860351564,
+        2.756033515930176,
+        2.7553375244140623
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.924129676818848,
+        2.9248672485351563,
+        2.921307182312012
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.879446411132813,
+        5.922793579101563,
+        5.8840385437011715
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.814483261108398,
+        5.818611145019531,
+        5.811868667602539
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.638521575927735,
+        5.62775993347168,
+        5.628863906860351
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        10.2293212890625,
+        10.166947174072266,
+        10.147257232666016
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        10.205792236328126,
+        10.19543685913086,
+        10.212451171875
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        10.449478149414062,
+        10.456934356689453,
+        10.447657775878906
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.7961077372233072,
+        1.8125194549560546,
+        1.7998485565185547
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5204048156738281,
+        1.5188183784484863,
+        1.5187135696411134
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6465871810913086,
+        1.6484935760498047,
+        1.646958351135254
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.048786163330078,
+        2.0504180908203127,
+        2.0489354451497395
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.8231754302978516,
+        1.8243221282958983,
+        1.825986099243164
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.930466079711914,
+        1.9300735473632813,
+        1.931861368815104
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.545542526245117,
+        3.5433406829833984,
+        3.5443649291992188
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.261151885986328,
+        3.256854248046875,
+        3.262745666503906
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.356110382080078,
+        3.353606414794922,
+        3.3567119598388673
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        7.108723449707031,
+        7.109228515625,
+        7.108271789550781
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.481798553466797,
+        5.476508712768554,
+        5.483184051513672
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.701824188232422,
+        5.6997825622558596,
+        5.720115280151367
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5055407524108886,
+        1.506049633026123,
+        1.506390380859375
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.191036148071289,
+        1.1907647705078126,
+        1.191300506591797
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.4228575706481934,
+        1.4220576286315918,
+        1.4221528053283692
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6209463119506835,
+        1.6209135055541992,
+        1.6178064346313477
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5705615997314453,
+        1.5701423645019532,
+        1.5698335647583008
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.4569168090820312,
+        1.4528767585754394,
+        1.4554160118103028
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.479112497965495,
+        2.479076385498047,
+        2.4758122762044272
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.2238998413085938,
+        2.2236928304036456,
+        2.224115244547526
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.332794698079427,
+        2.3348874409993488,
+        2.3346633911132812
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.628814315795898,
+        4.628720092773437,
+        4.628953552246093
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.511561584472656,
+        4.51176643371582,
+        4.510726547241211
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.766451263427735,
+        4.766116714477539,
+        4.766625595092774
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.743720499674479,
+        1.7430848439534505,
+        1.7433045705159504
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.0213728586832684,
+        2.0225184122721354,
+        2.0211583455403646
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.3539446512858073,
+        2.3546239217122396,
+        2.353437805175781
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6827157338460286,
+        1.6802773793538412,
+        1.681760025024414
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.2086073303222655,
+        1.208382110595703,
+        1.2080780792236328
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.2992624282836913,
+        1.300165557861328,
+        1.3011096000671387
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.020881017049154,
+        2.0204991658528644,
+        2.0227338155110677
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.4453590393066404,
+        2.427625528971354,
+        2.427845255533854
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.3523849487304687,
+        2.352220916748047,
+        2.355219268798828
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.074620819091797,
+        3.1535999298095705,
+        3.1366399765014648
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.3658602396647135,
+        2.36104736328125,
+        2.3655306498209634
+      ]
+    },
+    {
+      "id": "{\"block_m\":32,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 32,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.919993591308594,
+        2.9311023712158204,
+        2.9314895629882813
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.083135986328125,
+        2.0802720387776694,
+        2.0706741333007814
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.7168725331624348,
+        1.7111551920572916,
+        1.733942413330078
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.8408138275146484,
+        1.8284842173258464,
+        1.8336971282958985
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5390751838684082,
+        1.5418279647827149,
+        1.5408151626586915
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.356218433380127,
+        1.3585384368896485,
+        1.3590184211730958
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5066767692565919,
+        1.5079784393310547,
+        1.5053144454956056
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.6652463912963866,
+        2.6612527847290037,
+        2.6577280044555662
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.2318580627441404,
+        2.2272982279459637,
+        2.232799021402995
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.336169687906901,
+        2.3355562845865885,
+        2.340392557779948
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.507759857177734,
+        5.506777572631836,
+        5.506204986572266
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.049812698364258,
+        4.0726158142089846,
+        4.045185470581055
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.390932846069336,
+        4.38778076171875,
+        4.3841503143310545
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5957391738891602,
+        1.5987048149108887,
+        1.5944975852966308
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.4608119964599608,
+        1.4600768089294434,
+        1.4623527526855469
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.3690431594848633,
+        1.3674360275268556,
+        1.3681632041931153
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.2205107116699219,
+        1.2205145263671875,
+        1.2211820983886719
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.3455927848815918,
+        1.3449543952941894,
+        1.3453399658203125
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.1079481506347657,
+        1.1106285095214843,
+        1.1108480072021485
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.892959976196289,
+        1.8929173787434896,
+        1.8930549621582031
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.771939214070638,
+        1.7699925740559896,
+        1.77391357421875
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.8015295664469402,
+        1.7872277577718099,
+        1.791956329345703
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.458966445922852,
+        4.458448028564453,
+        4.458599853515625
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.45618896484375,
+        4.4562255859375,
+        4.4553375244140625
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.5015312194824215,
+        4.502227020263672,
+        4.50153923034668
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.695425033569336,
+        1.6968692779541015,
+        1.6880245208740234
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6537824630737306,
+        1.6580743789672852,
+        1.6533000946044922
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.7639413197835287,
+        1.7649898529052734,
+        1.7634666442871094
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.254796028137207,
+        1.2561559677124023,
+        1.2574935913085938
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.0616966247558595,
+        1.0594073486328126,
+        1.0605741119384766
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.0712441253662108,
+        1.0710675048828124,
+        1.0708652496337892
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.2533716837565105,
+        2.2530527750651044,
+        2.2529696146647136
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.1144128163655598,
+        2.114589818318685,
+        2.114254887898763
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.148180389404297,
+        2.1360682169596354,
+        2.1370218912760417
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.39364013671875,
+        3.401295852661133,
+        3.3944496154785155
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.034356880187988,
+        3.032713508605957,
+        3.0328800201416017
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.125806427001953,
+        3.138982391357422,
+        3.1392736434936523
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.355179214477539,
+        3.3595279693603515,
+        3.355174255371094
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.9306352615356444,
+        2.9288463592529297,
+        2.928862380981445
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.0398576736450194,
+        3.0482879638671876,
+        3.041592025756836
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.264155960083008,
+        1.264728832244873,
+        1.2656472206115723
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5971407890319824,
+        1.596673583984375,
+        1.5973400115966796
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6057024002075195,
+        1.593883228302002,
+        1.5941743850708008
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.184485371907552,
+        2.183936055501302,
+        2.1846944173177083
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.7839466094970704,
+        1.7804351806640626,
+        1.7842848459879557
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.745124308268229,
+        1.7501589457194011,
+        1.7452650705973307
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.7901840209960938,
+        2.79105281829834,
+        2.815243148803711
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.452569580078125,
+        2.452366892496745,
+        2.4594762166341146
+      ]
+    },
+    {
+      "id": "{\"block_m\":64,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 64,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.418719991048177,
+        2.421508280436198,
+        2.4184532165527344
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        4.244611358642578,
+        4.2155296325683596,
+        4.2375537872314455
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.742083358764648,
+        5.732662582397461,
+        5.741686248779297
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        5.204800033569336,
+        5.2276161193847654,
+        5.2346656799316404
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.8500500996907552,
+        1.8597376505533854,
+        1.8513525644938151
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.7193770090738931,
+        1.7222741444905598,
+        1.7190559387207032
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.7580416361490885,
+        1.76756591796875,
+        1.7655957539876301
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.474020004272461,
+        1.4749719619750976,
+        1.4727944374084472
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.4042431831359863,
+        1.4029600143432617,
+        1.4015928268432618
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.4749943733215332,
+        1.4762120246887207,
+        1.4745880126953126
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.457708740234375,
+        3.4575359344482424,
+        3.457352066040039
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.4926990509033202,
+        3.492670440673828,
+        3.4921951293945312
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":16}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 16,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        3.534804916381836,
+        3.5498416900634764,
+        3.5348846435546877
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        44.086814880371094,
+        44.072383880615234,
+        44.10513687133789
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        42.00694274902344,
+        42.200592041015625,
+        41.7700309753418
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        45.132720947265625,
+        45.4498405456543,
+        45.039424896240234
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.4373807907104492,
+        1.4349375724792481,
+        1.436083984375
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.3046487808227538,
+        1.2984760284423829,
+        1.2992560386657714
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.2841095924377441,
+        1.2847231864929198,
+        1.2825127601623536
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5933055877685547,
+        1.5931943893432616,
+        1.5933223724365235
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.626134490966797,
+        1.6262552261352539,
+        1.6261735916137696
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6404319763183595,
+        1.6401920318603516,
+        1.6403583526611327
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.233514658610026,
+        2.2491274515787762,
+        2.233355712890625
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.274769083658854,
+        2.274859619140625,
+        2.2757003784179686
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":32}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 32,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.2616778055826825,
+        2.2794708251953124,
+        2.2651883443196614
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        58.67827224731445,
+        58.00688171386719,
+        58.31452941894531
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        52.24835205078125,
+        52.44723129272461,
+        53.042110443115234
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        52.71788787841797,
+        52.60432052612305,
+        52.57539367675781
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.4214008331298829,
+        1.425264835357666,
+        1.425327968597412
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.371718406677246,
+        1.36971435546875,
+        1.3723655700683595
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.3110447883605958,
+        1.3103495597839356,
+        1.3088647842407226
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.46364164352417,
+        1.4736767768859864,
+        1.4643912315368652
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.3290216445922851,
+        1.337279987335205,
+        1.328773593902588
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.2729984283447267,
+        1.2704655647277832,
+        1.2700471878051758
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.80621337890625,
+        1.8047445933024089,
+        1.803766377766927
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.6908213297526042,
+        1.6942005157470703,
+        1.693985112508138
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":64}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 64,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.726760482788086,
+        1.7278218587239584,
+        1.7236085255940756
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        78.3785629272461,
+        78.9085464477539,
+        78.5340805053711
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        63.21036911010742,
+        63.192222595214844,
+        62.94713592529297
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":2,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 2,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        55.913822174072266,
+        55.524513244628906,
+        55.2209587097168
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.284166463216146,
+        2.283924357096354,
+        2.280756378173828
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.269439951578776,
+        2.2695381164550783,
+        2.2681930541992186
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":4,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 4,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        2.185716247558594,
+        2.1837086995442707,
+        2.185841115315755
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.3193063735961914,
+        1.3220159530639648,
+        1.3259856224060058
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.2397727966308594,
+        1.2463488006591796,
+        1.2404134368896484
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":8,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 8,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.1658963012695311,
+        1.165976333618164,
+        1.1665670776367187
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":1,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 1,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.892023468017578,
+        1.8925674438476563,
+        1.8926666259765625
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":2,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 2,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.413486385345459,
+        1.4114695549011231,
+        1.413321590423584
+      ]
+    },
+    {
+      "id": "{\"block_m\":128,\"grf_mode\":null,\"num_stages\":3,\"num_warps\":16,\"tile_size\":128}",
+      "config": {
+        "block_m": 128,
+        "tile_size": 128,
+        "num_warps": 16,
+        "num_stages": 3,
+        "grf_mode": null
+      },
+      "status": "ok",
+      "samples_ms": [
+        1.5432191848754884,
+        1.5445551872253418,
+        1.544266414642334
+      ]
+    }
+  ],
+  "complete": true,
+  "seconds": 165.611011241097
+}
