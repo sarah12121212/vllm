@@ -1,0 +1,3005 @@
+{
+  "job": {
+    "id": "q28-kv4-b64-bf16",
+    "model": "q28-kv4",
+    "block": 64,
+    "dtype": "bfloat16",
+    "windows": [
+      0
+    ],
+    "pools": [
+      2048,
+      32768
+    ],
+    "workload": "all",
+    "evaluations": [
+      "benchmark"
+    ]
+  },
+  "split": "benchmark",
+  "rounds": 5,
+  "rows": [
+    {
+      "id": "model-0000",
+      "case": {
+        "id": "model-0000",
+        "batch": 1,
+        "query_lens": [
+          4096
+        ],
+        "kv_lens": [
+          4096
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 2048
+      },
+      "seed": 0,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 3,
+          "kv_len_bucket": 2,
+          "num_seqs": 1,
+          "query_work": 114688
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 64,
+          "tile_size": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004250645637512207
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004250645637512207
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004250645637512207
+        }
+      },
+      "samples_ms": {
+        "main": [
+          1.6042152404785157,
+          1.6060688018798828,
+          1.609427261352539,
+          1.6078887939453126,
+          1.606764793395996
+        ],
+        "heuristic": [
+          1.609000015258789,
+          1.607851219177246,
+          1.6096248626708984,
+          1.6078704833984374,
+          1.6067808151245118
+        ],
+        "tuned": [
+          0.5216214370727539,
+          0.5217417526245117,
+          0.5215100860595703,
+          0.521927375793457,
+          0.5214700698852539
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 1606.764793395996,
+        "heuristic": 1607.8704833984375,
+        "tuned": 521.6214370727539
+      }
+    },
+    {
+      "id": "model-0001",
+      "case": {
+        "id": "model-0001",
+        "batch": 1,
+        "query_lens": [
+          4096
+        ],
+        "kv_lens": [
+          4096
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 32768
+      },
+      "seed": 1,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 3,
+          "kv_len_bucket": 2,
+          "num_seqs": 1,
+          "query_work": 114688
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 64,
+          "tile_size": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004001975059509277
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004001975059509277
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004001975059509277
+        }
+      },
+      "samples_ms": {
+        "main": [
+          1.6065847396850585,
+          1.6078655242919921,
+          1.6096767425537108,
+          1.6067527770996093,
+          1.60980167388916
+        ],
+        "heuristic": [
+          1.6081727981567382,
+          1.6068296432495117,
+          1.6072744369506835,
+          1.6055360794067384,
+          1.6087703704833984
+        ],
+        "tuned": [
+          0.5211129760742188,
+          0.5210371017456055,
+          0.5210742568969726,
+          0.5205942535400391,
+          0.5200179290771484
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 1607.8655242919922,
+        "heuristic": 1607.2744369506836,
+        "tuned": 521.0371017456055
+      }
+    },
+    {
+      "id": "model-0002",
+      "case": {
+        "id": "model-0002",
+        "batch": 8,
+        "query_lens": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kv_lens": [
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 2048
+      },
+      "seed": 2,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": true,
+          "q_len_bucket": 0,
+          "kv_len_bucket": 3,
+          "num_seqs": 8,
+          "query_work": 224
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 16,
+          "tile_size": 128,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.0008094906806945801
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.0008094906806945801
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.0011588633060455322
+        }
+      },
+      "samples_ms": {
+        "main": [
+          0.03607012247867721,
+          0.036413588040116907,
+          0.03584873199462891,
+          0.036826400195851046,
+          0.03642956554025843
+        ],
+        "heuristic": [
+          0.036039665277055696,
+          0.035806285313197544,
+          0.03582212448120117,
+          0.03684411890366498,
+          0.03680009280934053
+        ],
+        "tuned": [
+          0.015824701218377975,
+          0.015848228817894345,
+          0.01582895230643357,
+          0.01582514485226402,
+          0.015825417675549472
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 36.413588040116906,
+        "heuristic": 36.0396652770557,
+        "tuned": 15.825417675549472
+      }
+    },
+    {
+      "id": "model-0003",
+      "case": {
+        "id": "model-0003",
+        "batch": 8,
+        "query_lens": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kv_lens": [
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 32768
+      },
+      "seed": 3,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": true,
+          "q_len_bucket": 0,
+          "kv_len_bucket": 3,
+          "num_seqs": 8,
+          "query_work": 224
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 16,
+          "tile_size": 128,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.0010873079299926758
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.0010873079299926758
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.000895768404006958
+        }
+      },
+      "samples_ms": {
+        "main": [
+          0.03685331625096938,
+          0.03716522781937211,
+          0.037002809312608506,
+          0.03720237166793258,
+          0.03703978644476996
+        ],
+        "heuristic": [
+          0.036912940530215994,
+          0.03737377906913188,
+          0.03701508185442756,
+          0.037220196194118926,
+          0.03719973811396846
+        ],
+        "tuned": [
+          0.016150111536825856,
+          0.016084372958952976,
+          0.01611725785724603,
+          0.01610258533108619,
+          0.016112134379725303
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 37.03978644476996,
+        "heuristic": 37.199738113968465,
+        "tuned": 16.112134379725305
+      }
+    },
+    {
+      "id": "model-0004",
+      "case": {
+        "id": "model-0004",
+        "batch": 4,
+        "query_lens": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "kv_lens": [
+          7168,
+          8192,
+          12288,
+          16384
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 2048
+      },
+      "seed": 4,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": true,
+          "q_len_bucket": 0,
+          "kv_len_bucket": 4,
+          "num_seqs": 4,
+          "query_work": 112
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 16,
+          "tile_size": 128,
+          "num_warps": 8,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 7.246993482112885e-05
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 7.246993482112885e-05
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 8.156523108482361e-05
+        }
+      },
+      "samples_ms": {
+        "main": [
+          0.09496827035580041,
+          0.09446835068036925,
+          0.09481781293761056,
+          0.09475217855201577,
+          0.09476154255417157
+        ],
+        "heuristic": [
+          0.09500129987608712,
+          0.09481509226673054,
+          0.09485644934312353,
+          0.09475592127386129,
+          0.09475019203042084
+        ],
+        "tuned": [
+          0.03364823616591076,
+          0.033609835306803386,
+          0.03362323837792313,
+          0.03364016129666527,
+          0.03362912171639052
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 94.76154255417157,
+        "heuristic": 94.81509226673055,
+        "tuned": 33.62912171639052
+      }
+    },
+    {
+      "id": "model-0005",
+      "case": {
+        "id": "model-0005",
+        "batch": 4,
+        "query_lens": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "kv_lens": [
+          7168,
+          8192,
+          12288,
+          16384
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 32768
+      },
+      "seed": 5,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": true,
+          "q_len_bucket": 0,
+          "kv_len_bucket": 4,
+          "num_seqs": 4,
+          "query_work": 112
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 16,
+          "tile_size": 128,
+          "num_warps": 8,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 8.451007306575775e-05
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 8.451007306575775e-05
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 6.727874279022217e-05
+        }
+      },
+      "samples_ms": {
+        "main": [
+          0.09603405358656397,
+          0.09587417458588222,
+          0.09611254278218971,
+          0.09554668642439933,
+          0.09590327424823113
+        ],
+        "heuristic": [
+          0.09599571228027344,
+          0.09608658124815743,
+          0.09614509006716171,
+          0.09562698940061173,
+          0.09564763914864018
+        ],
+        "tuned": [
+          0.035247663041235694,
+          0.035220213339362344,
+          0.03521518975916043,
+          0.035208248084699606,
+          0.0352235498562665
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 95.90327424823113,
+        "heuristic": 95.99571228027344,
+        "tuned": 35.220213339362346
+      }
+    },
+    {
+      "id": "model-0006",
+      "case": {
+        "id": "model-0006",
+        "batch": 1,
+        "query_lens": [
+          7168
+        ],
+        "kv_lens": [
+          7168
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 2048
+      },
+      "seed": 6,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 3,
+          "kv_len_bucket": 3,
+          "num_seqs": 1,
+          "query_work": 200704
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 64,
+          "tile_size": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.003739595413208008
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.003739595413208008
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.003739595413208008
+        }
+      },
+      "samples_ms": {
+        "main": [
+          4.719499206542968,
+          4.733284759521484,
+          4.721791839599609,
+          4.729652786254883,
+          4.716718292236328
+        ],
+        "heuristic": [
+          4.725500869750976,
+          4.72098388671875,
+          4.717873764038086,
+          4.725308990478515,
+          4.723075103759766
+        ],
+        "tuned": [
+          1.4438960075378418,
+          1.4441911697387695,
+          1.443678379058838,
+          1.4444064140319823,
+          1.4422575950622558
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 4721.791839599609,
+        "heuristic": 4723.075103759766,
+        "tuned": 1443.8960075378418
+      }
+    },
+    {
+      "id": "model-0007",
+      "case": {
+        "id": "model-0007",
+        "batch": 1,
+        "query_lens": [
+          7168
+        ],
+        "kv_lens": [
+          7168
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 32768
+      },
+      "seed": 7,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 3,
+          "kv_len_bucket": 3,
+          "num_seqs": 1,
+          "query_work": 200704
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 64,
+          "tile_size": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004301667213439941
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004301667213439941
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004301667213439941
+        }
+      },
+      "samples_ms": {
+        "main": [
+          4.720948791503906,
+          4.6814830780029295,
+          4.68138542175293,
+          4.681283187866211,
+          4.682060623168946
+        ],
+        "heuristic": [
+          4.720361709594727,
+          4.680156707763672,
+          4.6840766906738285,
+          4.683784103393554,
+          4.67894401550293
+        ],
+        "tuned": [
+          1.4321000099182128,
+          1.4339136123657226,
+          1.4327568054199218,
+          1.4345248222351075,
+          1.432359218597412
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 4681.48307800293,
+        "heuristic": 4683.784103393555,
+        "tuned": 1432.7568054199219
+      }
+    },
+    {
+      "id": "model-0008",
+      "case": {
+        "id": "model-0008",
+        "batch": 4,
+        "query_lens": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "kv_lens": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 2048
+      },
+      "seed": 8,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 3,
+          "kv_len_bucket": 2,
+          "num_seqs": 4,
+          "query_work": 229376
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 64,
+          "tile_size": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.005460023880004883
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.005460023880004883
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.005460023880004883
+        }
+      },
+      "samples_ms": {
+        "main": [
+          1.6068159103393556,
+          1.607204055786133,
+          1.6076696395874024,
+          1.6107824325561524,
+          1.6078704833984374
+        ],
+        "heuristic": [
+          1.6095111846923829,
+          1.6079671859741211,
+          1.6109567642211915,
+          1.6074344635009765,
+          1.6079343795776366
+        ],
+        "tuned": [
+          0.5226774215698242,
+          0.5239753723144531,
+          0.5242998504638672,
+          0.5234806442260742,
+          0.52353759765625
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 1607.6696395874023,
+        "heuristic": 1607.967185974121,
+        "tuned": 523.53759765625
+      }
+    },
+    {
+      "id": "model-0009",
+      "case": {
+        "id": "model-0009",
+        "batch": 4,
+        "query_lens": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "kv_lens": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 32768
+      },
+      "seed": 9,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 3,
+          "kv_len_bucket": 2,
+          "num_seqs": 4,
+          "query_work": 229376
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 64,
+          "tile_size": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004196524620056152
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004196524620056152
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004196524620056152
+        }
+      },
+      "samples_ms": {
+        "main": [
+          1.6114456176757812,
+          1.6075111389160157,
+          1.6069759368896483,
+          1.6091712951660155,
+          1.608572006225586
+        ],
+        "heuristic": [
+          1.6078575134277344,
+          1.6066112518310547,
+          1.607975959777832,
+          1.606719970703125,
+          1.6066152572631835
+        ],
+        "tuned": [
+          0.5239548873901367,
+          0.5233129501342774,
+          0.5229087829589844,
+          0.5242809677124023,
+          0.5240419387817383
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 1608.572006225586,
+        "heuristic": 1606.719970703125,
+        "tuned": 523.9548873901367
+      }
+    },
+    {
+      "id": "model-0010",
+      "case": {
+        "id": "model-0010",
+        "batch": 2,
+        "query_lens": [
+          8192,
+          8192
+        ],
+        "kv_lens": [
+          8192,
+          8192
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 2048
+      },
+      "seed": 10,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 3,
+          "kv_len_bucket": 3,
+          "num_seqs": 2,
+          "query_work": 458752
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 64,
+          "tile_size": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004888772964477539
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004888772964477539
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004888772964477539
+        }
+      },
+      "samples_ms": {
+        "main": [
+          12.073856353759766,
+          11.977158355712891,
+          12.009420776367188,
+          11.995091247558594,
+          12.002735900878907
+        ],
+        "heuristic": [
+          12.093913269042968,
+          12.0112060546875,
+          11.987350463867188,
+          12.003241729736327,
+          12.004093170166016
+        ],
+        "tuned": [
+          3.542339324951172,
+          3.540206527709961,
+          3.544148635864258,
+          3.5408512115478517,
+          3.5445022583007812
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 12002.735900878906,
+        "heuristic": 12004.093170166016,
+        "tuned": 3542.339324951172
+      }
+    },
+    {
+      "id": "model-0011",
+      "case": {
+        "id": "model-0011",
+        "batch": 2,
+        "query_lens": [
+          8192,
+          8192
+        ],
+        "kv_lens": [
+          8192,
+          8192
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 32768
+      },
+      "seed": 11,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 3,
+          "kv_len_bucket": 3,
+          "num_seqs": 2,
+          "query_work": 458752
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 64,
+          "tile_size": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.005493760108947754
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.005493760108947754
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.005493760108947754
+        }
+      },
+      "samples_ms": {
+        "main": [
+          12.006976318359374,
+          12.002159881591798,
+          11.999407958984374,
+          11.990723419189454,
+          12.004783630371094
+        ],
+        "heuristic": [
+          11.990726470947266,
+          12.01055679321289,
+          11.987459564208985,
+          11.982563018798828,
+          12.007462310791016
+        ],
+        "tuned": [
+          3.54180793762207,
+          3.5446720123291016,
+          3.5466209411621095,
+          3.5418560028076174,
+          3.5466991424560548
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 12002.159881591797,
+        "heuristic": 11990.726470947266,
+        "tuned": 3544.6720123291016
+      }
+    },
+    {
+      "id": "model-0012",
+      "case": {
+        "id": "model-0012",
+        "batch": 256,
+        "query_lens": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "kv_lens": [
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 2048
+      },
+      "seed": 12,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 2,
+          "kv_len_bucket": 3,
+          "num_seqs": 256,
+          "query_work": 64288
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 16,
+          "tile_size": 128,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.0052155256271362305
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.0052155256271362305
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.0052155256271362305
+        }
+      },
+      "samples_ms": {
+        "main": [
+          0.37015359061104913,
+          0.37450994764055523,
+          0.37087176186697823,
+          0.3710662841796875,
+          0.3727163314819336
+        ],
+        "heuristic": [
+          0.3704484667096819,
+          0.3709394182477679,
+          0.37024549756731306,
+          0.3699707303728376,
+          0.37140914372035433
+        ],
+        "tuned": [
+          0.24410255068824405,
+          0.24391177949451265,
+          0.24364585876464845,
+          0.2439350854782831,
+          0.24394605727422805
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 371.0662841796875,
+        "heuristic": 370.4484667096819,
+        "tuned": 243.9350854782831
+      }
+    },
+    {
+      "id": "model-0013",
+      "case": {
+        "id": "model-0013",
+        "batch": 256,
+        "query_lens": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "kv_lens": [
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          1024,
+          768,
+          2048,
+          192,
+          384,
+          1280,
+          96,
+          1513,
+          4100,
+          530,
+          123,
+          4803,
+          434,
+          3015,
+          34,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "q_heads": 28,
+        "kv_heads": 4,
+        "head_size": 128,
+        "dtype": "bfloat16",
+        "out_dtype": "bfloat16",
+        "block_size": 64,
+        "use_td": false,
+        "sliding_window": 0,
+        "softcap": 0.0,
+        "softmax_scale": 0.08838834764831845,
+        "q_layout": "qkv",
+        "kv_layout": "interleaved",
+        "seq_threshold_3d": 32,
+        "num_segments": 16,
+        "num_blocks": 32768
+      },
+      "seed": 13,
+      "key": {
+        "static": {
+          "block_size": 64,
+          "head_size": 128,
+          "num_queries_per_kv": 7,
+          "use_td": false,
+          "use_softcap": false,
+          "sliding_window": 0,
+          "dtypes": [
+            "bfloat16",
+            "bfloat16",
+            "bfloat16",
+            "bfloat16"
+          ]
+        },
+        "workload": {
+          "is_3d": false,
+          "q_len_bucket": 2,
+          "kv_len_bucket": 3,
+          "num_seqs": 256,
+          "query_work": 64288
+        }
+      },
+      "configs": {
+        "tuned": {
+          "block_m": 16,
+          "tile_size": 128,
+          "num_warps": 4,
+          "num_stages": 2,
+          "grf_mode": null
+        }
+      },
+      "correctness": {
+        "main": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004924774169921875
+        },
+        "heuristic": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004924774169921875
+        },
+        "tuned": {
+          "passed": true,
+          "atol": 0.025,
+          "rtol": 0.01,
+          "max_abs_error": 0.004924774169921875
+        }
+      },
+      "samples_ms": {
+        "main": [
+          0.37652732304164344,
+          0.37388319287981303,
+          0.3766063962663923,
+          0.3765289034162249,
+          0.37838330950055804
+        ],
+        "heuristic": [
+          0.37543770926339287,
+          0.378740119934082,
+          0.37482994624546595,
+          0.3767012459891183,
+          0.37411975860595703
+        ],
+        "tuned": [
+          0.25924047470092776,
+          0.2589577674865723,
+          0.25900720596313476,
+          0.258889274597168,
+          0.25907440185546876
+        ]
+      },
+      "orders": [
+        [
+          "main",
+          "heuristic",
+          "tuned"
+        ],
+        [
+          "main",
+          "tuned",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "main",
+          "heuristic"
+        ],
+        [
+          "tuned",
+          "heuristic",
+          "main"
+        ],
+        [
+          "heuristic",
+          "tuned",
+          "main"
+        ]
+      ],
+      "median_us": {
+        "main": 376.5289034162249,
+        "heuristic": 375.4377092633929,
+        "tuned": 259.00720596313477
+      }
+    }
+  ],
+  "complete": true,
+  "current_case": "model-0013"
+}

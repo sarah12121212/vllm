@@ -1,0 +1,133 @@
+{
+  "backend": "cuda",
+  "device_name": "NVIDIA H200",
+  "static_key": {
+    "block_size": 64,
+    "dtypes": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16"
+    ],
+    "head_size": 128,
+    "num_queries_per_kv": 16,
+    "sliding_window": 0,
+    "use_softcap": false,
+    "use_td": false
+  },
+  "triton_version": "3.8.0",
+  "entries": [
+    {
+      "config": {
+        "block_m": 64,
+        "grf_mode": null,
+        "num_stages": 2,
+        "num_warps": 4,
+        "tile_size": 64
+      },
+      "key": {
+        "is_3d": false,
+        "kv_len_bucket": 2,
+        "num_seqs": 1,
+        "q_len_bucket": 3,
+        "query_work": 262144
+      }
+    },
+    {
+      "config": {
+        "block_m": 16,
+        "grf_mode": null,
+        "num_stages": 2,
+        "num_warps": 4,
+        "tile_size": 128
+      },
+      "key": {
+        "is_3d": true,
+        "kv_len_bucket": 3,
+        "num_seqs": 8,
+        "q_len_bucket": 0,
+        "query_work": 512
+      }
+    },
+    {
+      "config": {
+        "block_m": 16,
+        "grf_mode": null,
+        "num_stages": 2,
+        "num_warps": 4,
+        "tile_size": 128
+      },
+      "key": {
+        "is_3d": true,
+        "kv_len_bucket": 4,
+        "num_seqs": 4,
+        "q_len_bucket": 0,
+        "query_work": 256
+      }
+    },
+    {
+      "config": {
+        "block_m": 64,
+        "grf_mode": null,
+        "num_stages": 2,
+        "num_warps": 4,
+        "tile_size": 64
+      },
+      "key": {
+        "is_3d": false,
+        "kv_len_bucket": 3,
+        "num_seqs": 1,
+        "q_len_bucket": 3,
+        "query_work": 458752
+      }
+    },
+    {
+      "config": {
+        "block_m": 64,
+        "grf_mode": null,
+        "num_stages": 2,
+        "num_warps": 4,
+        "tile_size": 64
+      },
+      "key": {
+        "is_3d": false,
+        "kv_len_bucket": 2,
+        "num_seqs": 4,
+        "q_len_bucket": 3,
+        "query_work": 524288
+      }
+    },
+    {
+      "config": {
+        "block_m": 64,
+        "grf_mode": null,
+        "num_stages": 2,
+        "num_warps": 4,
+        "tile_size": 64
+      },
+      "key": {
+        "is_3d": false,
+        "kv_len_bucket": 3,
+        "num_seqs": 2,
+        "q_len_bucket": 3,
+        "query_work": 1048576
+      }
+    },
+    {
+      "config": {
+        "block_m": 16,
+        "grf_mode": null,
+        "num_stages": 2,
+        "num_warps": 4,
+        "tile_size": 64
+      },
+      "key": {
+        "is_3d": false,
+        "kv_len_bucket": 3,
+        "num_seqs": 256,
+        "q_len_bucket": 2,
+        "query_work": 146944
+      }
+    }
+  ]
+}
